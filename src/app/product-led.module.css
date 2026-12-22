@@ -1,7 +1,13 @@
 .home { background-image: none; }
 /* Alpenglow (tokens in globals.css): the hero is the first section in the new palette; the rest of the page keeps the current one for now. */
 .hero { position: relative; isolation: isolate; min-height: 600px; height: min(100svh, 900px); border-bottom: 1px solid var(--stone); background: var(--paper); color: var(--ink); }
-.mountains { position: absolute; z-index: -1; width: 85%; height: 90%; right: 0; top: 0; object-fit: cover; object-position: 70% top; opacity: .44; mask-image: linear-gradient(90deg, transparent 8%, #000 65%), linear-gradient(180deg, #000 38%, transparent 100%); mask-composite: intersect; }
+.mountains { position: absolute; z-index: -1; width: 85%; height: 90%; right: 0; top: 0; pointer-events: none; mask-image: linear-gradient(90deg, transparent 8%, #000 65%), linear-gradient(180deg, #000 38%, transparent 100%); mask-composite: intersect; transform: translate3d(var(--bg-x, 0px), var(--bg-y, 0px), 0) scale(1.05); will-change: transform; }
+.mountainDrift { position: absolute; inset: 0; }
+.mountainImg, .mountainLight { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% top; }
+.mountainImg { opacity: .44; }
+/* A sharper copy of the photo, revealed in a soft circle around the pointer (HeroBackdrop sets --light*). */
+.mountainLight { display: none; opacity: calc(var(--light, 0) * .62); mask-image: radial-gradient(circle 300px at var(--light-x, 50%) var(--light-y, 40%), #000, rgb(0 0 0 / 45%) 45%, transparent 100%); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .mountainLight { display: block; } }
 .heroInner { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; column-gap: 6%; padding-block: 112px 110px; }
 .heroCopy { position: relative; z-index: 2; padding-bottom: 10px; }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.5; letter-spacing: .13em; text-transform: uppercase; }
@@ -102,7 +108,8 @@
   .heroFooter > p > span { font-size: 9px; }
   .heroFooter ul { display: grid; gap: 10px; }
   .heroFooter li { font-size: 10px; }
-  .mountains { width: 100%; height: 50%; top: auto; bottom: 65px; opacity: .24; mask-image: linear-gradient(180deg, transparent, #000 35%, transparent); }
+  .mountains { width: 100%; height: 50%; top: auto; bottom: 65px; mask-image: linear-gradient(180deg, transparent, #000 35%, transparent); }
+  .mountainImg { opacity: .24; }
   .home :global(.approach) { grid-template-columns: 1fr; gap: 32px; }
   .home :global(.approach-copy) { padding-top: 0; }
   .process li { padding-block: 18px; gap: 14px; }
@@ -113,8 +120,10 @@
 /* Entrance: copy rises in sequence while the background settles. Short delays keep the heading's paint early. */
 @keyframes heroRise { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
 @keyframes heroSettle { from { scale: 1.06; } to { scale: 1; } }
+@keyframes mountainDrift { from { translate: 0 0; scale: 1; } to { translate: -14px -6px; scale: 1.025; } }
 @keyframes eyebrowPulse { 0% { box-shadow: 0 0 0 0 rgb(255 90 31 / 45%); } 70%, 100% { box-shadow: 0 0 0 9px rgb(255 90 31 / 0%); } }
 .mountains { animation: heroSettle 2.6s cubic-bezier(.22, 1, .36, 1) both; }
+.mountainDrift { animation: mountainDrift 26s 2.6s ease-in-out infinite alternate; }
 .heroCopy > * { animation: heroRise 900ms cubic-bezier(.22, 1, .36, 1) both; }
 .heroCopy > :nth-child(2) { animation-delay: 70ms; }
 .heroCopy h1 > span { display: inline-block; animation: heroRise 900ms 190ms cubic-bezier(.22, 1, .36, 1) both; }
@@ -128,7 +137,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .systemScene { transform: none; }
-  .mountains, .heroCopy > *, .heroCopy h1 > span, .heroFooter, .hero .eyebrow > span { animation: none; }
+  .mountains, .mountainDrift, .heroCopy > *, .heroCopy h1 > span, .heroFooter, .hero .eyebrow > span { animation: none; }
 }
 
 /* Selected projects: one large card per project. On tall enough desktops the cards stick and stack while scrolling;
