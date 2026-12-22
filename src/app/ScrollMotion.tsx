@@ -24,6 +24,7 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
  *  - `[data-scroll-steps]`: a line grows through the process numbers and marks each step it reaches.
  *  - `[data-scroll-stack]`: sticky project cards shrink and dim while the next card covers them (skipped for reduced motion).
  *  - `[data-tilt]`: project covers lean toward a fine pointer (skipped for reduced motion).
+ *  - `[data-scroll-stack] > li`: marked `data-seen` once in view, so the cover's floating tags pop in (skipped for reduced motion).
  */
 export default function ScrollMotion() {
   useEffect(() => {
@@ -139,6 +140,26 @@ export default function ScrollMotion() {
       };
       stack.addEventListener("focusin", onFocus);
       cleanups.push(() => stack.removeEventListener("focusin", onFocus));
+    }
+
+    // Each project card's floating tags pop in the first time the card is well into view.
+    const cards = document.querySelectorAll<HTMLElement>("[data-scroll-stack] > li");
+    if (!reduceMotion && cards.length && "IntersectionObserver" in window) {
+      const seen = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          (entry.target as HTMLElement).dataset.seen = "true";
+          seen.unobserve(entry.target);
+        }
+      }, { threshold: 0.45 });
+      for (const card of cards) {
+        card.dataset.seen = "false";
+        seen.observe(card);
+      }
+      cleanups.push(() => {
+        seen.disconnect();
+        for (const card of cards) delete card.dataset.seen;
+      });
     }
 
     // Project covers lean toward the pointer, and a small "View case study" pill follows it.

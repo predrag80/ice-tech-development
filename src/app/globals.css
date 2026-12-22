@@ -601,3 +601,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   * { transition: none !important; }
   .cta-parallax-lines { transform: none !important; }
 }
+
+/* Light per-project tones for covers and the homepage project cards (set with data-tone="<visual>"). */
+[data-tone="smoki"] { --tone: #e5404f; --tone-ink: #8f2f3a; --tone-base: #fdf0ef; --tone-glow: #ffd3d0; --tone-glow-2: #ffe6cf; --tone-line: #f1d3d1; }
+[data-tone="hse"] { --tone: #2f9461; --tone-ink: #22603f; --tone-base: #eef6ef; --tone-glow: #c9eacd; --tone-glow-2: #e4f2d6; --tone-line: #d3e6d6; }
+[data-tone="bitcoins"] { --tone: #ec8d0c; --tone-ink: #7a4a06; --tone-base: #fff5e2; --tone-glow: #ffdb92; --tone-glow-2: #ffe8c0; --tone-line: #f2dfb9; }
+[data-tone="nwd"] { --tone: #6f58c9; --tone-ink: #4b3c8c; --tone-base: #f3f0fb; --tone-glow: #dcd3f7; --tone-glow-2: #ece5fb; --tone-line: #dfd8f1; }

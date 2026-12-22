@@ -143,24 +143,28 @@
 /* Selected projects: one large card per project. On tall enough desktops the cards stick and stack while scrolling;
    ScrollMotion shrinks the covered card and drives the pointer tilt. Elsewhere it is a plain list. */
 .workList { margin: clamp(32px, 3.5vw, 52px) 0 0; padding: 0; display: grid; gap: 20px; list-style: none; }
-.workCard { position: relative; display: grid; gap: 20px; padding: 12px 12px 24px; border: 1px solid #e3dfd8; border-radius: 10px; background: #fbfaf8; box-shadow: 0 -16px 40px -34px rgb(11 18 32 / 35%), 0 30px 60px -44px rgb(11 18 32 / 30%); transform-origin: 50% 0; }
+.workCard { position: relative; display: grid; gap: 20px; padding: 12px 12px 24px; border: 1px solid #e3dfd8; border-radius: 10px; background: radial-gradient(55% 65% at 100% 100%, color-mix(in srgb, var(--tone-glow, transparent) 45%, transparent), transparent 72%), #fbfaf8; box-shadow: 0 -16px 40px -34px rgb(11 18 32 / 35%), 0 30px 60px -44px rgb(11 18 32 / 30%); transform-origin: 50% 0; transition: box-shadow 420ms ease, border-color 420ms ease; }
+/* A tone stripe on the top edge tells the projects apart at a glance. */
+.workCard::before { content: ""; position: absolute; z-index: 1; left: 28px; right: 28px; top: -1px; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--tone, var(--accent)), var(--tone-glow, transparent)); pointer-events: none; }
+.workCard:hover { border-color: var(--tone-line, #e3dfd8); box-shadow: 0 -16px 40px -34px rgb(11 18 32 / 35%), 0 40px 80px -46px color-mix(in srgb, var(--tone, var(--accent)) 55%, transparent); }
 .workCard::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); opacity: calc(var(--sink, 0) * .12); pointer-events: none; }
 .workCard:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
 .workVisual { position: relative; display: block; border-radius: 6px; }
 .workVisual .workCover { width: 100%; }
 .workCopy { position: relative; display: flex; flex-direction: column; padding-inline: 8px; }
 .workMeta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; color: var(--faint); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.workMeta span { color: var(--link); }
+.workMeta span { color: var(--tone-ink, var(--link)); }
 .workCopy h3 { margin: 14px 0 0; font-size: clamp(30px, 3.3vw, 52px); font-weight: 620; line-height: 1; letter-spacing: -.045em; }
 .workCopy h3 a { color: inherit; text-decoration: none; }
 .workCopy h3 a::after { content: ""; position: absolute; inset: 0; }
 .workCopy h3 a:focus-visible { outline: none; }
 .workCopy > p:not(.workMeta) { max-width: 46ch; margin: 16px 0 0; color: var(--muted); font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; }
 .workTech { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
-.workTech li { padding: 6px 11px; border: 1px solid var(--stone); border-radius: 99px; color: var(--ink-soft); font-size: 12px; font-weight: 600; }
+.workTech li { padding: 6px 11px; border: 1px solid var(--stone); border-radius: 99px; color: var(--ink-soft); font-size: 12px; font-weight: 600; transition: border-color 320ms ease, background 320ms ease; }
+.workCard:hover .workTech li { border-color: var(--tone-line, var(--stone)); background: color-mix(in srgb, var(--tone-base, transparent) 70%, transparent); }
 .workFoot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 26px; }
 .workNumber { display: none; color: transparent; font-size: clamp(76px, 8.4vw, 132px); font-weight: 650; line-height: .78; letter-spacing: -.06em; -webkit-text-stroke: 1.5px #d6cfc5; transition: -webkit-text-stroke-color 320ms ease, translate 420ms cubic-bezier(.22, 1, .36, 1); }
-.workCard:hover .workNumber { -webkit-text-stroke-color: var(--accent); translate: 0 -4px; }
+.workCard:hover .workNumber { -webkit-text-stroke-color: var(--tone, var(--accent)); translate: 0 -4px; }
 .workCta { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; padding: 13px 18px; border-radius: 6px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 650; transition: background 220ms ease, color 220ms ease; }
 .workCta b { font-weight: 500; transition: translate 260ms cubic-bezier(.22, 1, .36, 1); }
 .workCard:hover .workCta { background: var(--accent); color: var(--ink); }

@@ -108,10 +108,10 @@ export default function Home() {
           <div className="section-intro projects-intro" data-reveal><div><p className="kicker">/ Featured work</p><h2>Selected projects</h2></div><p className="projects-proof">Different challenges.<br />Thoughtful engineering.</p><Link className="line-link" href="/projects">View all projects →</Link></div>
           <ol className={styles.workList} aria-label="Selected projects" data-reveal="fade" data-scroll-stack>
             {featuredProjects.map((project, index) => (
-              <li className={styles.workItem} key={project.slug} style={{ "--i": index } as CSSProperties}>
+              <li className={styles.workItem} key={project.slug} data-tone={project.visual} style={{ "--i": index } as CSSProperties}>
                 <article className={styles.workCard}>
                   <Link className={styles.workVisual} href={`/projects/${project.slug}`} aria-label={`View the ${project.name} project case study`} tabIndex={-1} data-tilt>
-                    <ProjectCover type={project.visual} className={styles.workCover} />
+                    <ProjectCover type={project.visual} className={styles.workCover} showcase />
                     <span className={styles.workPill} aria-hidden="true">View case study <b>↗</b></span>
                   </Link>
                   <div className={styles.workCopy}>
