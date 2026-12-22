@@ -1,18 +1,16 @@
-.cover { position: relative; aspect-ratio: 1.2; width: 100%; overflow: hidden; border: 1px solid #e2dfda; border-radius: 5px; isolation: isolate; background: #edeae6; container-type: inline-size; }
-.label { position: absolute; inset-inline: 7%; top: 7%; color: #66615b; font-size: clamp(9px, 2.7cqw, 12px); font-weight: 500; letter-spacing: .015em; }
-.smoki { background: #faeded; }
-.smoki .label { color: #824047; }
-.phones { display: flex; justify-content: center; gap: 5%; position: absolute; width: 100%; top: 18%; padding-inline: 12%; transform: rotate(-5deg); transition: transform 350ms ease, translate 600ms cubic-bezier(.22, 1, .36, 1); }
-.phones img { display: block; flex: 0 0 44%; width: 44%; min-width: 0; height: auto; align-self: start; padding: 4px; border: 1px solid #d7b7bb; border-radius: 15px; background: #5e1623; }
-.phones img:last-child { margin-top: 12%; }
-.browser { position: absolute; width: 90%; left: 5%; top: 22%; overflow: hidden; border-radius: 5px; border: 1px solid #dec4ba; background: #fff; transition: transform 350ms ease, border-color 350ms ease, translate 600ms cubic-bezier(.22, 1, .36, 1); }
+/* Each cover takes its light tone from [data-tone] (globals.css). Everything inside is sized in cqw so it always fits. */
+.cover { position: relative; aspect-ratio: 1.2; width: 100%; overflow: hidden; border: 1px solid var(--tone-line, #e2dfda); border-radius: 5px; isolation: isolate; background: radial-gradient(75% 65% at 88% 8%, var(--tone-glow, transparent), transparent 70%), radial-gradient(65% 60% at 6% 100%, var(--tone-glow-2, transparent), transparent 70%), var(--tone-base, #edeae6); container-type: inline-size; }
+.label { position: absolute; inset-inline: 7%; top: 7%; color: var(--tone-ink, #66615b); font-size: clamp(9px, 2.7cqw, 12px); font-weight: 500; letter-spacing: .015em; }
+.phones { display: flex; justify-content: center; gap: 6cqw; position: absolute; width: 100%; top: 15%; transform: rotate(-5deg); transition: transform 350ms ease, translate 600ms cubic-bezier(.22, 1, .36, 1); }
+.phones img { display: block; flex: 0 0 28cqw; width: 28cqw; min-width: 0; height: auto; align-self: start; padding: 4px; border: 1px solid #d7b7bb; border-radius: 15px; background: #5e1623; box-shadow: 0 22px 40px -24px rgb(94 22 35 / 60%); transition: rotate 500ms cubic-bezier(.22, 1, .36, 1), transform 500ms cubic-bezier(.22, 1, .36, 1); }
+.phones img:last-child { margin-top: 6cqw; }
+.browser { position: absolute; width: 90%; left: 5%; top: 15%; overflow: hidden; border-radius: 5px; border: 1px solid rgb(11 18 32 / 10%); background: #fff; box-shadow: 0 26px 50px -30px rgb(11 18 32 / 38%); transition: transform 350ms ease, border-color 350ms ease, translate 600ms cubic-bezier(.22, 1, .36, 1); }
 .browserBar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 3% 4%; border-bottom: 1px solid #e5e3de; background: #fbf9f7; color: #5d5a55; }
 .browserBar > span:first-child { display: flex; gap: 3px; }
 .browserBar i { display: block; width: 3px; height: 3px; border-radius: 50%; background: #b3afa7; }
 .browserBar small { font-size: clamp(7px, 1.9cqw, 9px); }
 .browserBar > span:last-child { font-size: 10px; }
-.hse { background: #edebe8; }
-.hseInterface { position: relative; height: 49cqw; color: #fff; }
+.hseInterface { position: relative; height: 44cqw; overflow: hidden; color: #fff; }
 .hseInterface > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hseInterface::after { content: ""; position: absolute; inset: 0; background: rgb(29 36 51 / 34%); }
 .hseNav { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5% 6%; border-bottom: 1px solid rgb(255 255 255 / 25%); font-size: 1.7cqw; }
@@ -23,9 +21,6 @@
 .hseIntro > span { margin-top: 5%; padding: 3% 5%; background: #ce722f; font-size: 2cqw; }
 .hseIntro > small { font-size: 1.8cqw; margin-top: 4%; }
 .hseCourses { display: flex; justify-content: space-between; gap: 5%; padding: 5%; color: #6a665f; font-size: 1.8cqw; }
-.bitcoins { background: #eceae6; }
-.nwd { background: #f1eee8; border-color: #e2ddd3; }
-.nwd .label { color: #6d5d4c; }
 .siteViewport { aspect-ratio: 2 / 1; overflow: hidden; }
 .siteViewport img { display: block; width: 100%; height: auto; }
 .marketViewport { aspect-ratio: 2 / 1; overflow: hidden; }
@@ -34,7 +29,43 @@
 .integration i { font-style: normal; color: var(--ink); font-size: 3cqw; }
 @media (hover: hover) {
   .phones, .browser { translate: calc(var(--tilt-x, 0) * -10px) calc(var(--tilt-y, 0) * -8px); }
-  a:hover .browser, a:focus-visible .browser { transform: translateY(-5px); border-color: #8f887f; }
+  a:hover .browser, a:focus-visible .browser { transform: translateY(-5px); border-color: rgb(11 18 32 / 22%); }
   a:hover .phones, a:focus-visible .phones { transform: rotate(-3deg) translateY(-5px); }
 }
 @media (prefers-reduced-motion: reduce) { .browser, .phones { transition: none; } a:hover .browser, a:focus-visible .browser { transform: none; } a:hover .phones, a:focus-visible .phones { transform: rotate(-5deg); } }
+
+/* Homepage showcase: drifting light, floating highlights, gently moving screens. The tags pop in when ScrollMotion
+   marks the card as seen ([data-seen]); without it they are simply visible. */
+.showcase::before, .showcase::after { content: ""; position: absolute; z-index: -1; aspect-ratio: 1; border-radius: 50%; pointer-events: none; }
+.showcase::before { width: 62%; right: -14%; top: -22%; background: radial-gradient(circle, var(--tone-glow, transparent), transparent 66%); animation: coverOrb 13s ease-in-out infinite alternate; }
+.showcase::after { width: 48%; left: -12%; bottom: -20%; background: radial-gradient(circle, var(--tone-glow-2, transparent), transparent 66%); animation: coverOrb 17s -6s ease-in-out infinite alternate-reverse; }
+.chips { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.chip { position: absolute; display: inline-flex; align-items: center; gap: .65em; padding: .72em 1.15em; border-radius: 99px; background: rgb(255 255 255 / 94%); box-shadow: 0 0 0 1px rgb(11 18 32 / 6%), 0 16px 30px -18px rgb(11 18 32 / 40%); color: var(--ink); font-size: clamp(10px, 2.15cqw, 13px); font-weight: 650; line-height: 1; white-space: nowrap; animation: chipFloat 6s ease-in-out infinite; transition: opacity 500ms ease, transform 650ms cubic-bezier(.34, 1.56, .64, 1); }
+.chip i { width: .6em; height: .6em; flex: 0 0 auto; border-radius: 50%; background: var(--tone, var(--accent)); box-shadow: 0 0 0 .32em color-mix(in srgb, var(--tone, var(--accent)) 22%, transparent); }
+.chip:first-child { right: 4%; top: 31%; }
+.chip:last-child { left: 4%; bottom: 8%; animation-delay: -3s; transition-delay: 0ms, 140ms; }
+.smoki .chip:first-child { top: 26%; }
+.smoki .chip:last-child { left: 5%; bottom: 16%; }
+/* On browser covers the lower tag sits on the screenshot's left edge, clear of the caption row below it. */
+.hse .chip:last-child, .bitcoins .chip:last-child, .nwd .chip:last-child { left: 2%; bottom: 31%; }
+:global([data-seen="false"]) .chip { opacity: 0; transform: translateY(10px) scale(.7); }
+.showcase .phones img { animation: phoneFloat 7s ease-in-out infinite; }
+.showcase .phones img:last-child { animation-delay: -3.5s; }
+.showcase .market, .showcase .siteViewport img { animation: screenPan 16s ease-in-out infinite alternate; }
+.showcase .hseInterface > img { animation: screenZoom 18s ease-in-out infinite alternate; }
+@keyframes coverOrb { to { translate: -16% 18%; scale: 1.18; } }
+@keyframes chipFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes phoneFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes screenPan { from { transform: translateY(0); } to { transform: translateY(-13%); } }
+@keyframes screenZoom { from { scale: 1; } to { scale: 1.08; } }
+@media (hover: hover) {
+  a:hover .showcase .phones img:first-child, a:focus-visible .showcase .phones img:first-child { rotate: -4deg; transform: translateX(-4%); }
+  a:hover .showcase .phones img:last-child, a:focus-visible .showcase .phones img:last-child { rotate: 5deg; transform: translate(5%, -4%); }
+  a:hover .showcase .chip:first-child, a:focus-visible .showcase .chip:first-child { transform: translate(6px, -6px); }
+  a:hover .showcase .chip:last-child, a:focus-visible .showcase .chip:last-child { transform: translate(-6px, 6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase::before, .showcase::after, .chip, .showcase .phones img, .showcase .market, .showcase .siteViewport img, .showcase .hseInterface > img { animation: none; }
+  .chip, .phones img { transition: none; }
+  :global([data-seen="false"]) .chip { opacity: 1; transform: none; }
+}
