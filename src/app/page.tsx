@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import BrandLogo from "./BrandLogo";
 import SiteHeader from "./SiteHeader";
 import Link from "./StaticLink";
@@ -5,13 +6,17 @@ import ProductHero from "./ProductHero";
 import SoftwareContact from "./SoftwareContact";
 import styles from "./product-led.module.css";
 import ScrollToTop from "./ScrollToTop";
+import ScrollMotion from "./ScrollMotion";
 import ProjectCover from "./projects/ProjectCover";
 import { projects } from "./projects/projectSummaries";
 import { processSteps } from "./processSteps";
 import { services, type ServiceIconKind } from "./serviceOfferings";
 import { StudioIntro, ProjectFaq } from "./TrustContent";
 
+const featuredProjects = projects.filter((project) => project.featured);
 const technologies = ["React", "Next.js", "TypeScript", "PHP", "Laravel", "Node.js", "PostgreSQL", "MySQL", "Docker", "AWS", "Vercel"];
+// The second row runs in reverse order; it repeats the first for sighted visitors only.
+const techRows = [technologies, [...technologies].reverse()];
 
 function ServiceIcon({ kind }: { kind: ServiceIconKind }) {
   if (kind === "ai") {
@@ -101,19 +106,25 @@ export default function Home() {
       <section className="section projects-section" id="work">
         <div className="page-shell">
           <div className="section-intro projects-intro" data-reveal><div><p className="kicker">/ Featured work</p><h2>Selected projects</h2></div><p className="projects-proof">Different challenges.<br />Thoughtful engineering.</p><Link className="line-link" href="/projects">View all projects →</Link></div>
-          <div className="projects-grid">
-            {projects.filter((project) => project.featured).map((project) => (
-              <article className="project-card" key={project.slug} data-reveal>
-                <Link className="project-thumb-link" href={`/projects/${project.slug}`} aria-label={`View the ${project.name} project case study`}>
-                  <ProjectCover type={project.visual} />
-                </Link>
-                <div className="project-type">{project.number} / {project.category}</div>
-                <div className="project-title"><h3><Link href={`/projects/${project.slug}`}>{project.name}</Link></h3><Link className="project-title-link" href={`/projects/${project.slug}`}>View project <b aria-hidden="true">↗</b></Link></div>
-                <p>{project.shortDescription}</p>
-                <small className="project-stack">{project.stack}</small>
-              </article>
+          <ol className={styles.workList} aria-label="Selected projects" data-reveal="fade" data-scroll-stack>
+            {featuredProjects.map((project, index) => (
+              <li className={styles.workItem} key={project.slug} style={{ "--i": index } as CSSProperties}>
+                <article className={styles.workCard}>
+                  <Link className={styles.workVisual} href={`/projects/${project.slug}`} aria-label={`View the ${project.name} project case study`} tabIndex={-1} data-tilt>
+                    <ProjectCover type={project.visual} className={styles.workCover} />
+                    <span className={styles.workPill} aria-hidden="true">View case study <b>↗</b></span>
+                  </Link>
+                  <div className={styles.workCopy}>
+                    <p className={styles.workMeta}><span>{project.number} / {String(featuredProjects.length).padStart(2, "0")}</span>{project.category}</p>
+                    <h3><Link href={`/projects/${project.slug}`}>{project.name}</Link></h3>
+                    <p>{project.description}</p>
+                    <ul className={styles.workTech} aria-label={`${project.name} technology`}>{project.stack.split(" / ").map((tech) => <li key={tech}>{tech}</li>)}</ul>
+                    <div className={styles.workFoot}><span className={styles.workCta} aria-hidden="true">View case study <b>↗</b></span><span className={styles.workNumber} aria-hidden="true">{project.number}</span></div>
+                  </div>
+                </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -122,16 +133,23 @@ export default function Home() {
       <section className="section approach-section" id="approach">
         <div className="page-shell approach">
           <div className="approach-copy" data-reveal><p className="kicker">/ Our approach</p><h2>From idea<br />to impact.</h2><p>We work as a true partner — combining technical expertise with a deep understanding of business goals.</p><div className="approach-tags" aria-label="Our disciplines"><span>Strategy</span><span>Design</span><span>Engineering</span></div><Link className="outline-button" href="/process">Learn more about our process</Link></div>
-          <ol className={styles.process} aria-label="Our five-phase process">{processSteps.map(({ number, title, summary }) => <li key={number} data-reveal="soft"><span>{number}</span><div><strong>{title}</strong><p>{summary}</p></div></li>)}</ol>
+          <ol className={styles.process} aria-label="Our five-phase process" data-scroll-steps>{processSteps.map(({ number, title, summary }) => <li key={number} data-reveal="soft"><span>{number}</span><div><strong>{title}</strong><p>{summary}</p></div></li>)}</ol>
         </div>
       </section>
 
       <section className="technology page-shell">
         <div className="technology-heading" data-reveal><div><p className="kicker">/ Technology</p><h2>Built with<br />modern technology</h2></div><p>We choose the right tools for the problem, not because they&apos;re fashionable. The right technology helps us build better, faster and more reliable solutions.</p></div>
-        <div className="technology-row">{technologies.map((name) => <div key={name} data-reveal="soft"><b><TechIcon name={name} /></b><span>{name}</span></div>)}</div>
+        <div className="tech-rows" data-reveal="fade" data-scroll-rows>
+          {techRows.map((row, rowIndex) => (
+            <ul className="tech-row" key={rowIndex} aria-label={rowIndex === 0 ? "Technologies we use" : undefined} aria-hidden={rowIndex > 0 || undefined}>
+              {[...row, ...row].map((name, index) => <li key={`${name}-${index}`} aria-hidden={(rowIndex === 0 && index >= row.length) || undefined}><b><TechIcon name={name} /></b>{name}</li>)}
+            </ul>
+          ))}
+        </div>
       </section>
 
       <SoftwareContact />
+      <ScrollMotion />
 
       <ProjectFaq />
 

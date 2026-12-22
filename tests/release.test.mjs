@@ -21,7 +21,7 @@ for (const route of routes) {
     assert.ok(html.includes(`<link rel="canonical" href="${origin}${route}"`));
     assert.ok(html.includes(`<meta property="og:url" content="${origin}${route}"`));
     assert.ok(html.includes(`${origin}/social-card.jpg`));
-    for (const icon of ["/favicon.ico?v=ice-tech-1", "/favicon-32x32.png?v=ice-tech-1", "/icon.svg?v=ice-tech-1", "/apple-touch-icon.png?v=ice-tech-1"]) {
+    for (const icon of ["/favicon.ico?v=ice-tech-2", "/favicon-32x32.png?v=ice-tech-2", "/icon.svg?v=ice-tech-2", "/apple-touch-icon.png?v=ice-tech-2"]) {
       assert.ok(html.includes(`href="${icon}"`), `${route}: missing brand icon ${icon}`);
     }
     assert.doesNotMatch(html, /localhost:3000|mcp\.figma\.com|DUBIC|northwind|dashboard-pro/i);
@@ -235,7 +235,7 @@ test("static preview serves deep links, redirects, real 404 and security headers
   assert.match(await missing.text(), /This page isn/);
   assert.equal((await fetch(`${base}/.headers.json`)).status, 404);
   for (const [file, type] of [["favicon.ico", "image/x-icon"], ["favicon-32x32.png", "image/png"], ["icon.svg", "image/svg+xml"]]) {
-    const icon = await fetch(`${base}/${file}?v=ice-tech-1`);
+    const icon = await fetch(`${base}/${file}?v=ice-tech-2`);
     assert.equal(icon.status, 200);
     assert.equal(icon.headers.get("content-type"), type);
     assert.deepEqual(Buffer.from(await icon.arrayBuffer()), await readFile(`out/${file}`));

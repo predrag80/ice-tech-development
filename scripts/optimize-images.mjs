@@ -5,7 +5,7 @@ import { basename, extname } from "node:path";
 
 // Originals remain untouched. Only generated assets are included in the release.
 export const imageSources = [
-  "hero-blue-clouds-v2.webp", "hero-mountain-editorial-v2.png", "cta-architectural-blueprint-v3.png",
+  "hero-alpenglow.webp", "hero-mountain-editorial-v2.png", "cta-architectural-blueprint-v3.png",
   "project-smoki-cover.jpg", "project-hse-hero.webp", "project-99bitcoins-cover.png",
   "project-smoki-homepage-screen.webp", "project-smoki-avatar-screen.webp", "project-smoki-cheering-screen.webp",
   "project-hse-training.webp", "project-hse-coaching.webp", "project-hse-team.webp", "project-hse-agent.jpg",
@@ -28,7 +28,7 @@ for (const file of imageSources) {
     manifest[`/${file}`][width] = `/media/${output}`;
   }
 }
-await sharp("public/og.png").resize(1200, 630, { fit: "cover" }).jpeg({ quality: 85, mozjpeg: true }).toFile("public/social-card.jpg");
+await sharp("public/og-alpenglow.png").resize(1200, 630, { fit: "cover" }).jpeg({ quality: 85, mozjpeg: true }).toFile("public/social-card.jpg");
 await sharp("public/icon.svg").resize(180, 180).png().toFile("public/apple-touch-icon.png");
 // Use the same brand mark at every size, including the conventional browser fallback.
 const iconSizes = [16, 32, 48];

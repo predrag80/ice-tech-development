@@ -18,11 +18,11 @@ export const metadata: Metadata = {
   ...pageMetadata("/", "ICE TECH DEVELOPMENT — Web & AI Development", "We build web applications, connect them to the platforms your business already runs on, and add AI where it does real work."),
   icons: {
     icon: [
-      { url: "/favicon.ico?v=ice-tech-1", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
-      { url: "/favicon-32x32.png?v=ice-tech-1", sizes: "32x32", type: "image/png" },
-      { url: "/icon.svg?v=ice-tech-1", sizes: "any", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=ice-tech-2", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/favicon-32x32.png?v=ice-tech-2", sizes: "32x32", type: "image/png" },
+      { url: "/icon.svg?v=ice-tech-2", sizes: "any", type: "image/svg+xml" },
     ],
-    apple: { url: "/apple-touch-icon.png?v=ice-tech-1", sizes: "180x180", type: "image/png" },
+    apple: { url: "/apple-touch-icon.png?v=ice-tech-2", sizes: "180x180", type: "image/png" },
   },
   keywords: [
     "web development",
