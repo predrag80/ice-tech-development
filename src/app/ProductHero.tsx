@@ -1,11 +1,11 @@
-import Image from "next/image";
+import HeroBackdrop from "./HeroBackdrop";
 import HeroConcept from "./HeroConcept";
 import styles from "./product-led.module.css";
 
 export default function ProductHero() {
   return (
     <section id="main-content" tabIndex={-1} className={styles.hero}>
-      <Image className={styles.mountains} src="/hero-alpenglow.webp" alt="" width={1860} height={846} sizes="100vw" loading="eager" />
+      <HeroBackdrop />
       <div className={`page-shell ${styles.heroInner}`}>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}><span /> Web & AI development</p>
