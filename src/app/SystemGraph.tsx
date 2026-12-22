@@ -319,7 +319,7 @@ export default function SystemGraph() {
   return (
     <svg ref={svgRef} className={styles.graph} viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} fill="none">
       <defs>
-        <pattern id="system-grid" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b9cde4" /></pattern>
+        <pattern id="system-grid" width="40" height="40" patternUnits="userSpaceOnUse"><circle className={styles.gridDot} cx="1" cy="1" r="1" /></pattern>
         <filter id="system-node-shadow" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="9" /></filter>
       </defs>
       <rect width={VIEW.w} height={VIEW.h} fill="url(#system-grid)" />
@@ -345,8 +345,8 @@ export default function SystemGraph() {
 
       <g data-node="hub" data-for="hub" className={styles.hub}>
         <circle className={styles.hubRing} cx={HUB_CENTER.x} cy={HUB_CENTER.y} r="58" />
-        <rect x={HUB.x} y={HUB.y} width={HUB.size} height={HUB.size} rx="20" fill="#07162d" />
-        <path d="m279 236 15-29 10 16 8-11 14 24h-47Z" fill="#78b4ff" /><path d="m294 207 10 16-6-3-4 5-4-3 4-15Z" fill="#f4f9ff" />
+        <rect x={HUB.x} y={HUB.y} width={HUB.size} height={HUB.size} rx="20" fill="#0b1220" />
+        <path d="m279 236 15-29 10 16 8-11 14 24h-47Z" fill="#f7926f" /><path d="m294 207 10 16-6-3-4 5-4-3 4-15Z" fill="#faf8f5" />
       </g>
     </svg>
   );

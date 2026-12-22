@@ -9,7 +9,7 @@ export const showPlaceholders = process.env.NODE_ENV === "development";
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {
   const url = `${siteUrl}${path === "/" ? "/" : `${path.replace(/\/$/, "")}/`}`;
-  const image = { url: "/social-card.jpg", width: 1200, height: 630, alt: siteName };
+  const image = { url: "/social-card.jpg?v=alpenglow", width: 1200, height: 630, alt: siteName };
   return {
     title,
     description,

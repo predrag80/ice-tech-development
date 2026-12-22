@@ -6,7 +6,7 @@ const manifest = JSON.parse(await readFile("src/generated/images.json", "utf8"))
 // Remove only build copies of original/retired design assets. Source files stay intact.
 const excluded = [
   ...Object.keys(manifest).map((path) => path.slice(1)),
-  "og.png", "ice-mountains.png", "samoyed-watermark.png", "hero-alps-4k.webp",
+  "og.png", "og-alpenglow.png", "ice-tech-logo.svg", "hero-blue-clouds-v2.webp", "ice-mountains.png", "samoyed-watermark.png", "hero-alps-4k.webp",
   "cta-brutalist-alpine-v2.png", "project-smoki-fans.jpg", "project-smoki-onboarding.jpg", "project-smoki-reward.svg",
 ];
 for (const name of excluded) await unlink(join("out", name)).catch((error) => { if (error.code !== "ENOENT") throw error; });
